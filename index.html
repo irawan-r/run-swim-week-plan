@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090d10">
+  <title>Rencana Lari, Renang &amp; Kebiasaan Bangun 5 Pagi</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090d10;
+      --bg-soft: #10161b;
+      --surface: #151d23;
+      --surface-strong: #1d2730;
+      --border: #2c3943;
+      --text: #f3f7f5;
+      --muted: #a9b7b5;
+      --subtle: #849492;
+      --run: #ffb45f;
+      --run-deep: #372513;
+      --swim: #63d5ef;
+      --swim-deep: #12303a;
+      --sleep: #a78bfa;
+      --sleep-deep: #251f3e;
+      --recovery: #8ee6a8;
+      --recovery-deep: #173522;
+      --danger: #ff8f86;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.36);
+      --radius: 8px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 0%, rgba(99, 213, 239, 0.14), transparent 28rem),
+        radial-gradient(circle at 88% 8%, rgba(255, 180, 95, 0.12), transparent 24rem),
+        linear-gradient(180deg, #090d10 0%, #101318 48%, #090d10 100%);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .skip-link {
+      position: fixed;
+      top: 12px;
+      left: 16px;
+      z-index: 10;
+      transform: translateY(-140%);
+      padding: 10px 14px;
+      border-radius: var(--radius);
+      background: var(--swim);
+      color: #061014;
+      font-size: 0.9rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 160ms ease;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .page {
+      width: min(calc(100% - 32px), var(--max));
+      margin: 0 auto;
+    }
+
+    .hero {
+      padding: 64px 0 34px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(320px, 0.82fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(2.3rem, 5vw, 5rem);
+      line-height: 0.99;
+      font-weight: 780;
+      letter-spacing: 0;
+      overflow-wrap: break-word;
+    }
+
+    h2 {
+      font-size: clamp(1.45rem, 2.6vw, 2.2rem);
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      font-size: 1.05rem;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .lede {
+      max-width: 710px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.35vw, 1.15rem);
+    }
+
+    .translation {
+      display: block;
+      margin-top: 4px;
+      color: var(--subtle);
+      font-size: 0.9em;
+      font-weight: 520;
+      line-height: 1.45;
+    }
+
+    .title-translation {
+      display: block;
+      max-width: 680px;
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.6vw, 1.28rem);
+      font-weight: 650;
+      line-height: 1.34;
+    }
+
+    .day .translation {
+      margin-top: 0;
+      font-size: 0.74rem;
+      line-height: 1.15;
+    }
+
+    .load .translation,
+    .status .translation {
+      display: inline;
+      margin-top: 0;
+      margin-left: 4px;
+      font-size: 0.72rem;
+      line-height: 1;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 760;
+      text-decoration: none;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      border-color: rgba(99, 213, 239, 0.55);
+      background: var(--surface-strong);
+    }
+
+    .button:focus-visible,
+    .nav-inner a:focus-visible {
+      outline: 3px solid rgba(99, 213, 239, 0.52);
+      outline-offset: 3px;
+    }
+
+    .button.primary {
+      background: var(--swim);
+      border-color: transparent;
+      color: #061014;
+    }
+
+    .habit-panel {
+      display: grid;
+      gap: 18px;
+      padding: 24px;
+      border: 1px solid rgba(99, 213, 239, 0.34);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(18, 48, 58, 0.9), rgba(21, 29, 35, 0.94));
+      box-shadow: var(--shadow);
+    }
+
+    .panel-label,
+    .section-label,
+    .mini-label {
+      color: var(--swim);
+      font-size: 0.76rem;
+      font-weight: 820;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .wake-time {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+
+    .time-mark {
+      display: grid;
+      place-items: center;
+      width: 88px;
+      aspect-ratio: 1;
+      border: 1px solid rgba(99, 213, 239, 0.42);
+      border-radius: 999px;
+      background: #0b171c;
+      box-shadow: inset 0 0 0 8px rgba(99, 213, 239, 0.08);
+      color: var(--swim);
+      font-size: 1.32rem;
+      font-weight: 850;
+    }
+
+    .wake-copy strong {
+      display: block;
+      color: var(--text);
+      font-size: 1.22rem;
+      line-height: 1.2;
+    }
+
+    .wake-copy span {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stat {
+      min-height: 82px;
+      padding: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--radius);
+      background: rgba(9, 13, 16, 0.38);
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 4px;
+      color: var(--text);
+      font-size: 1.18rem;
+      line-height: 1.15;
+    }
+
+    .stat span {
+      color: var(--subtle);
+      font-size: 0.78rem;
+      font-weight: 760;
+      text-transform: uppercase;
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      border-block: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(9, 13, 16, 0.78);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-inner {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 12px 0;
+      scrollbar-width: thin;
+    }
+
+    .nav-inner a {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(21, 29, 35, 0.72);
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 760;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .section {
+      padding: 34px 0;
+      scroll-margin-top: 78px;
+    }
+
+    .section-head {
+      display: grid;
+      gap: 8px;
+      max-width: 760px;
+      margin-bottom: 20px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(236px, 1fr));
+      gap: 16px;
+    }
+
+    .day-card {
+      display: grid;
+      align-content: start;
+      gap: 14px;
+      min-height: 260px;
+      padding: 18px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--surface-strong), var(--surface));
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.2);
+    }
+
+    .day-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .date {
+      color: var(--subtle);
+      font-size: 0.78rem;
+      font-weight: 760;
+      text-transform: uppercase;
+    }
+
+    .day {
+      margin-top: 2px;
+      color: var(--text);
+      font-size: 1.1rem;
+      font-weight: 820;
+    }
+
+    .load {
+      flex: 0 0 auto;
+      min-width: 44px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .activity-list {
+      display: grid;
+      gap: 11px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .activity {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 11px;
+      align-items: start;
+      min-height: 64px;
+      padding: 12px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .activity:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .activity svg {
+      width: 20px;
+      height: 20px;
+      margin-top: 1px;
+      flex: 0 0 auto;
+    }
+
+    .activity strong {
+      display: block;
+      color: var(--text);
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+
+    .activity span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+
+    .run svg,
+    .run strong {
+      color: var(--run);
+    }
+
+    .swim svg,
+    .swim strong {
+      color: var(--swim);
+    }
+
+    .sleep svg,
+    .sleep strong {
+      color: var(--sleep);
+    }
+
+    .recovery svg,
+    .recovery strong {
+      color: var(--recovery);
+    }
+
+    .note-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 18px;
+    }
+
+    .panel {
+      padding: 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--surface-strong), var(--surface));
+      box-shadow: var(--shadow);
+    }
+
+    .panel p {
+      color: var(--muted);
+    }
+
+    .routine {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .routine-row {
+      display: grid;
+      grid-template-columns: 96px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding: 13px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .routine-row:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .routine-time {
+      color: var(--sleep);
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .routine-row strong {
+      display: block;
+      color: var(--text);
+      line-height: 1.28;
+    }
+
+    .routine-row span {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .rules {
+      display: grid;
+      gap: 12px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .rules li {
+      position: relative;
+      padding-left: 26px;
+      color: var(--muted);
+    }
+
+    .rules li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--recovery);
+      box-shadow: 0 0 0 5px rgba(142, 230, 168, 0.12);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      min-width: 760px;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+    }
+
+    th,
+    td {
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #202a33;
+      color: var(--text);
+      font-weight: 820;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    td strong {
+      color: var(--text);
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 820;
+      white-space: nowrap;
+    }
+
+    .status::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+
+    .status.run-status {
+      background: rgba(255, 180, 95, 0.12);
+      color: var(--run);
+    }
+
+    .status.swim-status {
+      background: rgba(99, 213, 239, 0.12);
+      color: var(--swim);
+    }
+
+    .status.recovery-status {
+      background: rgba(142, 230, 168, 0.12);
+      color: var(--recovery);
+    }
+
+    .callout {
+      margin-top: 20px;
+      padding: 18px;
+      border: 1px solid rgba(255, 143, 134, 0.28);
+      border-radius: var(--radius);
+      background: rgba(255, 143, 134, 0.08);
+      color: var(--muted);
+    }
+
+    .callout strong {
+      color: var(--danger);
+    }
+
+    footer {
+      padding: 26px 0 48px;
+      color: var(--subtle);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .note-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 44px;
+      }
+
+      .schedule-grid {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        width: min(calc(100% - 24px), var(--max));
+      }
+
+      .hero {
+        padding-top: 36px;
+      }
+
+      h1 {
+        font-size: clamp(1.9rem, 9.6vw, 2.45rem);
+        line-height: 1.06;
+      }
+
+      .title-translation {
+        font-size: 1rem;
+      }
+
+      .lede {
+        font-size: 1rem;
+      }
+
+      .habit-panel,
+      .panel {
+        padding: 18px;
+      }
+
+      .wake-time,
+      .routine-row {
+        grid-template-columns: 1fr;
+      }
+
+      .time-mark {
+        width: 78px;
+      }
+
+      .stat-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .schedule-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .day-card {
+        min-height: auto;
+        padding: 18px;
+      }
+
+      .activity {
+        min-height: auto;
+      }
+
+      table {
+        min-width: 680px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #111;
+      }
+
+      .nav,
+      .hero-actions,
+      .skip-link {
+        display: none;
+      }
+
+      .page {
+        width: 100%;
+      }
+
+      .hero,
+      .section {
+        padding: 18px 0;
+      }
+
+      .day-card,
+      .panel,
+      .habit-panel,
+      .table-wrap {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#weekly-plan">Lewati ke jadwal mingguan</a>
+
+  <header class="hero">
+    <div class="page hero-grid">
+      <div>
+        <h1>Rencana Lari, Renang &amp; Bangun 5 Pagi<span class="title-translation">Run, Swim &amp; 5 AM Wake Habit Plan</span></h1>
+        <p class="lede">Rencana satu minggu untuk 18-24 Mei 2026 agar latihan lari dan renang tetap terstruktur, pemulihan terlihat jelas, dan tidur cukup awal untuk membangun kebiasaan bangun jam 5 pagi.
+          <span class="translation">A one-week plan for May 18-24, 2026 that keeps running and swimming structured, recovery visible, and sleep early enough to support a consistent 5 AM wake-up.</span>
+        </p>
+        <div class="hero-actions" aria-label="Bagian halaman">
+          <a class="button primary" href="#weekly-plan">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M8 2v4M16 2v4M3 10h18M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            Lihat Jadwal / View Schedule
+          </a>
+          <a class="button" href="#sleep-clock">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 6v6l4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Jam Tidur / Sleep Clock
+          </a>
+        </div>
+      </div>
+
+      <aside class="habit-panel" aria-label="Target kebiasaan utama">
+        <div class="panel-label">Kebiasaan Utama</div>
+        <div class="wake-time">
+          <div class="time-mark">5:00</div>
+          <p class="wake-copy">
+            <strong>Bangun jam 5 pagi setiap hari</strong>
+            <span>Matikan lampu antara 9:15 dan 9:30 malam untuk menjaga tidur 7,5-8 jam.
+              <span class="translation">Wake at 5 AM daily. Lights out between 9:15 and 9:30 PM to protect 7.5-8 hours of sleep.</span>
+            </span>
+          </p>
+        </div>
+        <div class="stat-strip" aria-label="Ringkasan latihan mingguan">
+          <div class="stat">
+            <span>Hari Lari<span class="translation">Run Days</span></span>
+            <strong>4</strong>
+          </div>
+          <div class="stat">
+            <span>Hari Renang<span class="translation">Swim Days</span></span>
+            <strong>2</strong>
+          </div>
+          <div class="stat">
+            <span>Target Tidur<span class="translation">Sleep Target</span></span>
+            <strong>9:15 malam<span class="translation">9:15 PM</span></strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="Navigasi jadwal">
+    <div class="page nav-inner">
+      <a href="#weekly-plan">Jadwal Mingguan / Weekly Plan</a>
+      <a href="#daily-rhythm">Ritme Harian / Daily Rhythm</a>
+      <a href="#sleep-clock">Jam Tidur / Sleep Clock</a>
+      <a href="#rules">Aturan Latihan / Training Rules</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="weekly-plan" class="section">
+      <div class="page">
+        <div class="section-head">
+          <div class="section-label">Satu Minggu Penuh</div>
+          <h2>Jadwal latihan</h2>
+          <p>Lari ditempatkan pada Senin dan Jumat, lalu kombinasi lari dan renang pada Sabtu dan Minggu. Selasa, Rabu, dan Kamis dibuat ringan agar akhir pekan tidak terlalu berat.
+            <span class="translation">Runs are placed on Monday and Friday, with combined run-and-swim sessions on Saturday and Sunday. Tuesday, Wednesday, and Thursday stay light so the weekend does not become too heavy.</span>
+          </p>
+        </div>
+
+        <div class="schedule-grid" aria-label="Kartu jadwal latihan mingguan">
+          <article class="day-card">
+            <div class="day-top">
+              <div>
+                <div class="date">18 Mei</div>
+                <div class="day">Senin<span class="translation">Monday</span></div>
+              </div>
+              <div class="load">Lari<span class="translation">Run</span></div>
+            </div>
+            <ul class="activity-list">
+              <li class="activity run">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <path d="m13 4 3 3-2 3 3 3M9 11l-2 4-4 1M12 13l-1 5-3 3M15.5 3.8a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span><strong>Lari 30-40 menit</strong>Pace mudah, akhiri dengan jalan 5 menit.
+                  <span class="translation">Run 30-40 min. Easy pace, finish with a 5 min walk.</span>
+                </span>
+              </li>
+              <li class="activity sleep">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 14.5A8 8 0 0 1 9.5 4a7 7 0 1 0 10.5 10.5Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span><strong>Tidur paling lambat 9:30 malam</strong>Mulai minggu dengan batas waktu yang realistis.
+                  <span class="translation">Sleep by 9:30 PM. Start the week with a realistic cutoff.</span>
+                </span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="day-card">
+            <div class="day-top">
+              <div>
+                <div class="date">19 Mei</div>
+                <div class="day">Selasa<span class="translation">Tuesday</span></div>
+              </div>
+              <div class="load">Ringan<span class="translation">Easy</span></div>
+            </div>
+            <ul class="activity-list">
+              <li class="activity recovery">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 13c4-8 11-9 16-7-1 8-6 13-14 13M4 13c4 0 7 1 10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span><strong>Mobilitas 15-20 menit</strong>Pinggul, betis, pergelangan kaki, bahu.
+                  <span class="translation">Mobility 15-20 min. Hips, calves, ankles, shoulders.</span>
+                </span>
+              </li>
+              <li class="activity sleep">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 6v6l4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span><strong>Bangun 5:00 pagi</strong>Dapatkan cahaya luar dalam 30 menit pertama.
+                  <span class="translation">Wake 5:00 AM. Get outdoor light within the first 30 min.</span>
+                </span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="day-card">
+            <div class="day-top">
+              <div>
+                <div class="date">20 Mei</div>
+                <div class="day">Rabu<span class="translation">Wednesday</span></div>
+              </div>
+              <div class="load">Jalan<span class="translation">Walk</span></div>
+            </div>
+            <ul class="activity-list">
+              <li class="activity recovery">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <path d="M13 7c.7-1.3 1.8-2 3.2-2 2.6 0 4.8 2.2 4.8 4.8 0 5-6.1 8.3-9 10.2-2.9-1.9-9-5.2-9-10.2C3 7.2 5.2 5 7.8 5 9.2 5 10.3 5.7 11 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span><strong>Jalan 20-30 menit</strong>Tetap santai, tanpa tekanan latihan.
+                  <span class="translation">Walk 20-30 min. Keep it relaxed, no training pressure.</span>
+                </span>
+              </li>
+              <li class="activity sleep">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <path d="M18 8h1a3 3 0 0 1 0 6h-1M3 8h15v7a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span><strong>Hindari kafein sore</strong>Stop kafein setelah jam 2 siang.
+                  <span class="translation">No caffeine late. Cut caffeine after 2 PM.</span>
+                </span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="day-card">
+            <div class="day-top">
+              <div>
+                <div class="date">21 Mei</div>
+                <div class="day">Kamis<span class="translation">Thursday</span></div>
+              </div>
+              <div class="load">Siap<span class="translation">Prep</span></div>
+            </div>
+            <ul class="activity-list">
+              <li class="activity recovery">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <path d="M6 3h12l2 7-8 11L4 10l2-7ZM4 10h16M9 3l-1 7 4 11 4-11-1-7" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <span><strong>Istirahat + siapkan perlengkapan</strong>Siapkan sepatu, handuk, kacamata renang, botol.
+                  <span class="translation">Rest + gear prep. Pack shoes, towel, goggles, bottle.</span>
+                </span>
+              </li>
+              <li class="activity sleep">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 20h16M6 16h12M8 12h8M10 8h4M12 4v16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span><strong>Mulai tenang 8:30 malam</strong>Buat Jumat pagi terasa lebih mudah.
+                  <span class="translation">Wind down 8:30 PM. Make Friday morning easier.</span>
+                </span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="day-card">
+            <div class="day-top">
+              <div>
+                <div class="date">22 Mei</div>
+                <div class="day">Jumat<span class="translation">Friday</span></div>
+              </div>
+              <div class="load">Lari<span class="translation">Run</span></div>
+            </div>
+            <ul class="activity-list">
+              <li class="activity run">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <path d="m13 4 3 3-2 3 3 3M9 11l-2 4-4 1M12 13l-1 5-3 3M15.5 3.8a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span><strong>Lari 25-35 menit</strong>Pace mudah sebelum volume akhir pekan.
+                  <span class="translation">Run 25-35 min. Easy pace before weekend volume.</span>
+                </span>
+              </li>
+              <li class="activity recovery">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 18c4-5 10-5 14 0M7 14c3-3 7-3 10 0M9 10c2-1.5 4-1.5 6 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <span><strong>Peregangan 8 menit</strong>Betis, paha depan, hamstring.
+                  <span class="translation">Stretch 8 min. Calves, quads, hamstrings.</span>
+                </span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="day-card">
+            <div class="day-top">
+              <div>
+                <div class="date">23 Mei</div>
+                <div class="day">Sabtu<span class="translation">Saturday</span></div>
+              </div>
+              <div class="load">Gabungan<span class="translation">Combo</span></div>
+            </div>
+            <ul class="activity-list">
+              <li class="activity run">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <path d="m13 4 3 3-2 3 3 3M9 11l-2 4-4 1M12 13l-1 5-3 3M15.5 3.8a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span><strong>Lari 20-30 menit</strong>Tetap ringan sampai masih bisa berbicara.
+                  <span class="translation">Run 20-30 min. Keep it conversational.</span>
+                </span>
+              </li>
+              <li class="activity swim">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <path d="M3 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M3 20c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M8 10l3-6 5 3-3 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span><strong>Renang 30-45 menit</strong>Fokus teknik, napas rileks.
+                  <span class="translation">Swim 30-45 min. Technique focus, relaxed breathing.</span>
+                </span>
+              </li>
+            </ul>
+          </article>
+
+          <article class="day-card">
+            <div class="day-top">
+              <div>
+                <div class="date">24 Mei</div>
+                <div class="day">Minggu<span class="translation">Sunday</span></div>
+              </div>
+              <div class="load">Gabungan<span class="translation">Combo</span></div>
+            </div>
+            <ul class="activity-list">
+              <li class="activity run">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <path d="m13 4 3 3-2 3 3 3M9 11l-2 4-4 1M12 13l-1 5-3 3M15.5 3.8a1.7 1.7 0 1 0 0-3.4 1.7 1.7 0 0 0 0 3.4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span><strong>Lari 20-30 menit</strong>Sangat mudah, persingkat jika kaki terasa berat.
+                  <span class="translation">Run 20-30 min. Very easy, shorten if legs feel heavy.</span>
+                </span>
+              </li>
+              <li class="activity swim">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none">
+                  <path d="M3 16c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M3 20c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2M8 10l3-6 5 3-3 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span><strong>Renang 30-45 menit</strong>Pace daya tahan, jangan dipacu seperti lomba.
+                  <span class="translation">Swim 30-45 min. Endurance pace, do not race.</span>
+                </span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="daily-rhythm" class="section">
+      <div class="page">
+        <div class="section-head">
+          <div class="section-label">Ritme Harian</div>
+          <h2>Struktur pagi yang sederhana</h2>
+          <p>Tujuannya adalah mengurangi keputusan di pagi hari. Siapkan perlengkapan malam sebelumnya, bangun pada jam yang sama, dan mulai latihan sebelum hari menjadi terlalu ramai.
+            <span class="translation">The goal is to remove decisions from the morning. Prepare the night before, wake at the same time, and start training before the day becomes noisy.</span>
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Waktu<span class="translation">Time</span></th>
+                <th>Aksi<span class="translation">Action</span></th>
+                <th>Alasan<span class="translation">Reason</span></th>
+                <th>Cocok untuk<span class="translation">Best for</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>5:00 pagi</strong><span class="translation">5:00 AM</span></td>
+                <td>Bangun, minum air, hindari scroll ponsel.</td>
+                <td>Menjaga kebiasaan baru sebelum distraksi mulai muncul.</td>
+                <td><span class="status recovery-status">Harian<span class="translation">Daily</span></span></td>
+              </tr>
+              <tr>
+                <td><strong>5:10 pagi</strong><span class="translation">5:10 AM</span></td>
+                <td>Pemanasan dengan putaran sendi, squat ringan, dan jalan cepat.</td>
+                <td>Mengurangi kaku sebelum lari atau renang.</td>
+                <td><span class="status run-status">Latihan<span class="translation">Training</span></span></td>
+              </tr>
+              <tr>
+                <td><strong>5:30 pagi</strong><span class="translation">5:30 AM</span></td>
+                <td>Mulai sesi lari, renang, jalan, atau mobilitas sesuai rencana.</td>
+                <td>Membuat latihan tetap singkat, mudah diulang, dan jelas.</td>
+                <td><span class="status swim-status">Sesi<span class="translation">Workout</span></span></td>
+              </tr>
+              <tr>
+                <td><strong>6:15-7:00 pagi</strong><span class="translation">6:15-7:00 AM</span></td>
+                <td>Pendinginan, mandi, sarapan, dan persiapan hari.</td>
+                <td>Menutup rutinitas dengan rapi tanpa terburu-buru.</td>
+                <td><span class="status recovery-status">Harian<span class="translation">Daily</span></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="sleep-clock" class="section">
+      <div class="page note-grid">
+        <div class="panel">
+          <div class="section-head">
+            <div class="section-label">Jam Tidur</div>
+            <h2>Kebiasaan tidur yang disarankan</h2>
+            <p>Untuk bangun jam 5 pagi, target praktisnya adalah lampu mati pukul 9:15-9:30 malam. Jika jam tidur saat ini jauh lebih malam, majukan secara bertahap.
+              <span class="translation">For a 5 AM wake-up, the practical target is lights out at 9:15-9:30 PM. If your current bedtime is much later, shift earlier gradually.</span>
+            </p>
+          </div>
+
+          <div class="routine">
+            <div class="routine-row">
+              <div class="routine-time">8:30 malam</div>
+              <div>
+                <strong>Mulai tenang</strong>
+                <span>Redupkan lampu, hentikan kerja berat, siapkan baju latihan dan perlengkapan renang.
+                  <span class="translation">Wind down. Dim lights, stop hard work, prepare workout clothes and swim gear.</span>
+                </span>
+              </div>
+            </div>
+            <div class="routine-row">
+              <div class="routine-time">9:00 malam</div>
+              <div>
+                <strong>Jauhkan ponsel</strong>
+                <span>Isi daya jauh dari tempat tidur dan pasang satu alarm untuk 5:00 pagi.
+                  <span class="translation">Phone away. Charge it away from bed and set one alarm for 5:00 AM.</span>
+                </span>
+              </div>
+            </div>
+            <div class="routine-row">
+              <div class="routine-time">9:15 malam</div>
+              <div>
+                <strong>Waktu lampu mati</strong>
+                <span>Target terbaik untuk tidur 7,5-8 jam.
+                  <span class="translation">Lights out window. Best target for 7.5-8 hours of sleep.</span>
+                </span>
+              </div>
+            </div>
+            <div class="routine-row">
+              <div class="routine-time">5:00 pagi</div>
+              <div>
+                <strong>Bangun dan berdiri</strong>
+                <span>Jangan tawar-menawar dengan alarm. Mulai dengan air putih dan gerakan ringan.
+                  <span class="translation">Wake and stand up. Do not negotiate with the alarm. Start with water and light movement.</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="rules" class="panel">
+          <div class="section-head">
+            <div class="section-label">Aturan Latihan</div>
+            <h2>Jaga rencana tetap berkelanjutan</h2>
+            <p>Jumat, Sabtu, dan Minggu menjadi tiga hari aktif berturut-turut. Akhir pekan harus terasa terkendali, bukan seperti ujian kemauan.
+              <span class="translation">Friday, Saturday, and Sunday create three active days in a row. The weekend should feel controlled, not like a test of willpower.</span>
+            </p>
+          </div>
+
+          <ul class="rules">
+            <li><strong>Mulai dengan lari ringan.</strong> Jika napas terlalu berat untuk berbicara, pelankan pace.<span class="translation">Run easy first. If breathing is too hard to talk, slow down.</span></li>
+            <li><strong>Persingkat Minggu jika lelah.</strong> Tetap renang, tetapi kurangi lari menjadi 10-15 menit jika kaki terasa berat.<span class="translation">Shorten Sunday if tired. Keep the swim, reduce the run to 10-15 minutes if your legs feel heavy.</span></li>
+            <li><strong>Pisahkan sesi jika memungkinkan.</strong> Pada Sabtu dan Minggu, lari pagi lalu renang lebih siang jika jadwal memungkinkan.<span class="translation">Separate sessions when possible. On Saturday and Sunday, run in the morning and swim later if your schedule allows.</span></li>
+            <li><strong>Prioritaskan tidur sebelum menambah volume.</strong> Jangan tambah durasi latihan sampai kebiasaan bangun jam 5 pagi terasa stabil.<span class="translation">Protect sleep before adding volume. Do not increase training time until the 5 AM wake habit feels stable.</span></li>
+            <li><strong>Berhenti jika ada nyeri tajam.</strong> Lelah itu wajar; nyeri tajam pada sendi atau tendon tidak boleh diabaikan.<span class="translation">Stop for sharp pain. Fatigue is expected; sharp joint or tendon pain is not.</span></li>
+          </ul>
+
+          <div class="callout">
+            <strong>Aturan penyesuaian:</strong> Jika tidur kurang dari 6,5 jam, jaga latihan tetap ringan dan kurangi durasi 20-30%. Kebiasaan lebih penting daripada memaksa sesi berat.
+            <span class="translation">Adjustment rule: If you sleep fewer than 6.5 hours, keep the workout easy and reduce duration by 20-30%. The habit matters more than forcing a hard session.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="page">Zona waktu rencana: Asia/Jakarta. Minggu yang dicakup: Senin, 18 Mei 2026 sampai Minggu, 24 Mei 2026.
+      <span class="translation">Plan timezone: Asia/Jakarta. Week covered: Monday, May 18, 2026 to Sunday, May 24, 2026.</span>
+    </div>
+  </footer>
+</body>
+</html>
